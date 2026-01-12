@@ -304,8 +304,10 @@ inline constexpr bool has_class_delete_v = has_class_delete<T>::value;
 template<class, class = void>
 struct has_class_delete_aligned : std::false_type { };
 template<class T>
-struct has_class_delete_aligned<T, std::void_t<decltype(T::operator delete(std::declval<void*>()), std::align_val_t)>> : std::true_type {
-};
+struct has_class_delete_aligned<
+    T,
+    std::void_t<decltype(T::operator delete(std::declval<void*>(), std::declval <std::align_val_t>()))>>
+    : std::true_type { };
 template<class T>
 inline constexpr bool has_class_delete_aligned_v = has_class_delete_aligned<T>::value;
 
